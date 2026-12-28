@@ -1,0 +1,14 @@
+# Ignore generated dataset (per project instructions)
+data/
+
+# Ignore Python virtual environments
+.venv/
+.venv-1/
+venv/
+
+# Ignore Python bytecode cache
+__pycache__/
+*.py[cod]
+
+# Ignore VS Code local settings (optional)
+.vscode/
