@@ -1,33 +1,55 @@
 # Blinkit Delivery SLA Diagnostic
-## Where the 10-Minute Promise Breaks, Why, and the Three Fixes to Make First
 
-### Project overview
+**Where the 10-minute promise breaks, why, and the three fixes to make first**
 
-<p align="justify">This project analyses a four-week synthetic quick-commerce delivery dataset using Python. It investigates where the 10-minute delivery promise is not being met across Mumbai and Bengaluru, identifies delivery bottlenecks, evaluates factors associated with delivery time, and recommends three operational improvements.</p>
+A Python analysis of four weeks of quick-commerce orders across Mumbai and Bengaluru.
 
-<p align="justify"><b>Important:</b> The dataset is synthetic. It does not contain Blinkit's real operational records and does not represent the actual performance of Blinkit, its dark stores, riders, or delivery operations.</p>
+> **Synthetic data:** This project does not use Blinkit's real operational records and does not represent the actual performance of Blinkit, its dark stores, riders or delivery operations.
 
-The fixed SLA definition used throughout this project is:
+**SLA definition:** an order is on time when `delivery_min <= 10`. Exactly 10 minutes counts as on time.
 
-- An order is on time when `delivery_min <= 10`.
-- An order taking exactly 10 minutes is counted as on time.
+## Key findings
 
-### Repository structure
+**77.9% of orders were delivered within 10 minutes.**
+
+### Worst-performing cells
+
+| Cluster and time band | On-time rate |
+| :--- | ---: |
+| Andheri, Evening | 8.3% |
+| Koramangala, Evening | 30.6% |
+| Whitefield, Lunch | 51.5% |
+
+### What is associated with delivery time
+
+The final regression model uses number of items, delivery distance, evening peak and Fruits & Vegetables orders (R² = 0.679).
+
+### Fixes, in priority order
+
+| Priority | Fix | Estimated minutes saved |
+| :---: | :--- | ---: |
+| 1 | Shorten the average delivery radius by 0.5 km | 9,029 |
+| 2 | Add evening-peak capacity | 7,018 |
+| 3 | Improve Fruits & Vegetables picking | 2,961 |
+
+Figures are total minutes across the orders each fix applies to in the four-week dataset. They are regression-based estimates, not confirmed operational savings. The evening-peak and Fruits & Vegetables estimates assume the whole modelled delay is removed.
+
+## Repository structure
 
 ```text
-blinkit-delivery-sla-diagnostic/
+Quick Commerce (Blinkit)/
 │
 ├── README.md
 ├── requirements.txt
-├── generate_data.py
-├── helpers.py
+├── generate_data.py      # Creates data/orders_raw.csv
+├── helpers.py            # Shared loading, cleaning and statistics functions
 │
-├── code/
+├── code/                 # Analysis scripts for Parts A, B and C
 │   ├── part_a.py
 │   ├── part_b.py
 │   └── part_c.py
 │
-├── outputs/
+├── outputs/              # Fingerprint, result files and CSV tables
 │   ├── fingerprint.txt
 │   ├── part_a_results.txt
 │   ├── part_b_results.txt
@@ -47,7 +69,7 @@ blinkit-delivery-sla-diagnostic/
 │   ├── chart_spec.md
 │   └── executive_memo.md
 │
-└── agent/
+└── agent/                # Assistant specification, test runs and verification log
     ├── agent_spec.md
     ├── grounding_pack.md
     ├── baseline_run.md
@@ -56,20 +78,6 @@ blinkit-delivery-sla-diagnostic/
 ```
 
 The generated `data/` folder is not committed because the dataset can be regenerated using `generate_data.py`.
-
-### Provided Python scripts and helper functions
-
-- **`generate_data.py`**: Generates the synthetic raw order dataset (`data/orders_raw.csv`) using the provided data-generation script. The script must be committed without modification.
-- **`helpers.py`**: Contains reusable functions used for the analysis:
-
-| Function | Purpose |
-| :--- | :--- |
-| load_csv() | Reads a CSV file into a pandas DataFrame.
-| drop_exact_duplicates() | Removes exact duplicate rows while keeping the first occurrence.
-| count_distinct() | Counts distinct non-blank values.
-| fmt() | Formats numbers for the results files.
-| welch_test() | Performs a one-tailed Welch's two-sample t-test assuming unequal variances.
-| ols_report() | Performs ordinary least squares regression and returns coefficients, standard errors, t-statistics, p-values, R-squared and sample size.
 
 **How the scripts find `helpers.py`**
 
@@ -80,7 +88,7 @@ import sys
 sys.path.insert(0, ".")
 ```
 
-### Requirements
+## Quick start
 
 - Python 3.9 or later
 - pandas
@@ -93,49 +101,17 @@ Install the required libraries from the repository root:
 pip install -r requirements.txt
 ```
 
-### How to run the project
-
 Run all commands from the **repository root folder**, not from inside the `code/` folder.
-
-Execute the scripts in the following order:
-
-**Step 1: Generate the dataset**
 
 ```bash
 python3 generate_data.py
-```
-
-This generates the raw dataset in the `data/` folder. The dataset fingerprint is calculated and recorded by the project code in `outputs/fingerprint.txt`.
-
-**Step 2: Run Part A — Load, fingerprint and clean**
-
-```bash
 python3 code/part_a.py
-```
-
-This applies the specified cleaning rules, creates the cleaned dataset and generates `outputs/part_a_results.txt`.
-
-**Step 3: Run Part B — Identify bottlenecks**
-
-```bash
 python3 code/part_b.py
-```
-
-<p align="justify">This analyses delivery performance by cluster, time band and product category, performs the required statistical tests, and generates <code>outputs/part_b_results.txt</code> and the four Part B CSV tables.</p>
-
-**Step 4: Run Part C — Explain delivery time and recommend fixes**
-
-```bash
 python3 code/part_c.py
 ```
+Run the scripts in this order, as later steps depend on earlier ones.
 
-<p align="justify">This performs the regression analysis, estimates the minutes saved by the three proposed fixes, checks model residuals by cluster, and generates the Part C results and CSV files.</p>
-
-<p align="justify"><b>Important:</b> Run Part A before Part B and Part C because the later analyses depend on the cleaned data and results from the earlier steps. Run the commands from the repository root so the scripts can locate <code>helpers.py</code> and the generated <code>data/</code> folder.</p>
-
-### Dataset fingerprint
-
-The following fingerprint lines are copied from `outputs/fingerprint.txt` and are used to confirm that the generated dataset matches the committed project.
+To confirm the dataset was regenerated correctly, compare it with outputs/fingerprint.txt:
 
 ```text
 orders_raw.csv rows = 9060
@@ -143,9 +119,7 @@ sum of items = 37016
 sum of store_id = 59229
 ```
 
-The fingerprint should be checked after running `generate_data.py` to confirm that the dataset has been regenerated correctly.
-
-### Part A — Data cleaning rules and rationale
+## Part A — Data cleaning rules and rationale
 
 The cleaning rules below are applied in the specified order.
 
@@ -166,9 +140,7 @@ The cleaning rules below are applied in the specified order.
 
 <p align="justify">6. <b>Derived columns:</b> Adding <code>order_date</code>, <code>order_hour</code>, <code>band</code>, <code>on_time</code>, <code>on_time_strict</code>, <code>fruits_veg</code>, and <code>evening_peak</code> is reasonable because they turn raw timestamps, thresholds, and categories into the exact fields needed for SLA, cohort, and regression analysis.</p>
 
-After standardisation, the dataset must contain exactly six clusters and five product categories.
-
-### Part B — Bottleneck Analysis and Statistical Testing
+## Part B — Bottleneck Analysis and Statistical Testing
 
 <p align="justify">1. <b>Cluster and time-band analysis:</b> Combines cluster and time-band information into a single cell column to identify bottleneck combinations. Only cells with at least 150 orders are retained.</p>
 
@@ -183,13 +155,13 @@ After standardisation, the dataset must contain exactly six clusters and five pr
 
 <p align="justify">5. <b>Interpretation of findings:</b> Evaluates the statistical results using a significance level of 0.05 and discusses Type I and Type II errors, the limitations of p-values and the distinction between correlation and causation.</p>
 
-### Part C — Regression Analysis and Operational Recommendations
+## Part C — Regression Analysis and Operational Recommendations
 
 <p align="justify">1. <b>Correlation analysis:</b> Examines relationships between the five candidate predictors to identify potential multicollinearity.</p>
 
 <p align="justify">2. <b>Full regression model:</b> Fits an ordinary least squares regression model using all five predictors: <code>items</code>, <code>distance_km</code>, <code>evening_peak</code>, <code>fruits_veg</code> and <code>riders_per_open_order</code>.</p>
 
-<p align="justify">3. <b>Final regression model:</b> Removes <code>riders_per_open_order</code> and fits the final model using the remaining four predictors. Records the regression coefficients, standard errors, t-statistics, p-values and R-squared.</p>
+<p align="justify">3. <b>Final regression model:</b> Removes <code>riders_per_open_order</code> (a ratio that follows demand rather than a lever set directly, and that duplicates <code>evening_peak</code>) and fits the final model using the remaining four predictors. Records the regression coefficients, standard errors, t-statistics, p-values and R-squared.</p>
 
 <p align="justify">4. <b>Estimating operational improvements:</b> Calculates estimated minutes saved for three proposed fixes:</p>
 
@@ -205,64 +177,21 @@ These are regression-based estimates of potential improvements, not confirmed op
 
 <p align="justify">6. <b>Residual analysis:</b> Calculates predicted delivery times and residuals for individual orders, then examines average residuals by cluster to identify performance differences not explained by the regression model. Clusters with mean residuals above +0.5 minutes are flagged.</p>
 
-### Part D — AI Agent Development and Verification
+## Part D — AI Agent Development and Verification
 
 <p align="justify">Part D does not require running a Python script. It involves developing and evaluating an AI agent using the findings from Parts A, B, and C. The agent is documented through five files in the <code>agent</code>/ folder: <code>agent_spec.md</code>, <code>grounding_pack.md</code>, <code>baseline_run.md</code>, <code>run_1.md</code>, and <code>verification_log.md</code>.</p> 
 
 - **D.1:** Defines the AI assistant, its role, instructions, knowledge, tools, autonomy level and operational guardrails.
-- **D.2:** Records the baseline and guided AI assistant conversations and verifies at least five claims from the guided response, identifying at least two defects or documenting the tests establishing that none were found.
+- **D.2:** Records the baseline and guided AI assistant conversations and verifies the claims from the guided response, identifying defects or documenting the tests establishing that none were found.
 - **D.3:** Specifies three charts, their axes, chart types, colour usage, baseline treatment and supporting data tables, along with the proposed dashboard layout.
-- **D.4:** Prepares an executive memo of no more than 300 words covering the problem, analytical challenge and recommended resolution.
+- **D.4:** Prepares an executive memo covering the problem, analytical challenge and recommended resolution.
 
-### Project Outputs and Documentation
+## Limitations
 
-The repository contains the following results and written deliverables.
+- The data is synthetic, so the findings should not be applied to real operations.
+- Regression and group comparisons show association, not causation.
+- Proposed fixes should be tested before rollout. See `docs/part_c_findings.md` for the proposed A/B experiment.
 
-**Part A — Data Foundation**
+## AI Assistance Disclosure
 
-- `outputs/fingerprint.txt` — Dataset fingerprint.
-- `outputs/part_a_results.txt` — Data-cleaning counts, dataset summary and delivery KPIs.
-- `docs/kpi_tree.md` — KPI tree showing the North Star metric, influencing metrics, guardrails and their owners.
-- `docs/data_dictionary.md` — Definitions, units, ownership and data-quality risks for the raw dataset columns.
-
-**Part B — Bottleneck Analysis**
-
-- `outputs/part_b_results.txt` — Bottleneck findings and statistical test results.
-- `outputs/part_b_cell_table.csv` — Delivery performance by cluster and time-band combination.
-- `outputs/part_b_band_table.csv` — Delivery performance by time band.
-- `outputs/part_b_category_table.csv` — Delivery performance by product category.
-- `outputs/part_b_cluster_table.csv` — Delivery performance by cluster.
-- `docs/part_b_findings.md` — Written interpretation of bottlenecks, statistical tests and their limitations.
-
-**Part C — Regression and Recommendations**
-
-- `outputs/part_c_results.txt` — Correlations, regression results, estimated savings and residual findings.
-- `outputs/part_c_regression.csv` — Final regression model coefficients and statistical results.
-- `outputs/part_c_residual_by_cluster.csv` — Mean model residuals by cluster.
-- `docs/part_c_findings.md` — Written recommendations, prioritisation of fixes, interpretation of the regression models and proposed A/B experiment.
-
-**Part D — AI Assistant, Governance and Decision Presentation**
-
-- `agent/agent_spec.md` — Assistant role, instructions, knowledge, tools and autonomy level.
-- `agent/grounding_pack.md` — Grounding facts, decision guidelines and guardrails.
-- `agent/baseline_run.md` — Exact baseline question and assistant response.
-- `agent/run_1.md` — Guided assistant conversation using the specification and grounding pack.
-- `agent/verification_log.md` — Verification of assistant claims and comparison of baseline and guided responses.
-- `docs/chart_spec.md` — Specifications and supporting data tables for three proposed charts, including their proposed dashboard layout.
-- `docs/executive_memo.md` — Executive memo summarising the problem, analytical challenge and recommendations.
-
-The charts are documented through written specifications and supporting tables; chart images or dashboards are not submitted as deliverables.
-
-### AI Assistance Disclosure
-
-<p align="justify">OpenAI ChatGPT was used only as an occasional support tool during the development of this project, when needed, for guidance on Python coding, troubleshooting errors, and clarifying technical concepts. It was also used for limited assistance with reviewing documentation and README wording.</p>
-
-<p align="justify">The project work, including the execution and validation of the code, data analysis, interpretation of results, preparation of findings, and completion of the project deliverables, was carried out independently by the project author. ChatGPT served only as a supplementary resource, while the project author remained responsible for the work, decisions, analysis, and final submissions.</p>
-
-### Reproducibility
-
-<p align="justify">The project is designed to be reproducible using Python 3.9 or later and the packages listed in <code>requirements.txt</code>.</p>
-
-<p align="justify">The synthetic dataset can be regenerated using <code>generate_data.py</code>. The analysis scripts are executed sequentially from the repository root to reproduce the results and CSV files committed in the <code>outputs/</code> directory.</p>
-
-<p align="justify">The dataset fingerprint is used to verify that the generated raw dataset matches the expected reference data. All reported numerical findings are derived from the Python scripts and their generated outputs.</p>
+<p align="justify">OpenAI ChatGPT was used occasionally for Python guidance, troubleshooting, concept clarification and limited review of documentation and README wording. The project author carried out the execution, validation, analysis, interpretation and deliverables, and remains responsible for the submission.</p>
