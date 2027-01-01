@@ -40,7 +40,7 @@ The fourth lowest cell is **`Powai | Evening`** at **`70.1717%`** on-time (Powai
   - Degrees of freedom (`test1_df`): `1676.2445`
   - One-tailed $p$-value (`test1_p_one_tail`): `0.0000`
   - Reject $H_0$ at $\alpha = 0.05$ (`test1_reject_h0`): **`yes`**
-- **Decision**: $H_1$ rejects the $H_0$ at $\alpha = 0.05$.
+- **Decision**: Reject $H_0$ in favour of $H_1$ at $\alpha = 0.05$.
 - **Type I error**: A Type I error here would mean concluding that the top 3 bottleneck cells are genuinely slower when in reality the difference was just random four-week noise, causing operations to waste rider capacity and money fixing cells that do not have a structural problem.
 - **Why the p-value overstates the evidence**: The three bottleneck cells were selected *after* looking at the data because they had the lowest `on_time_pct`, so testing them back against the rest of the same sample is not a fair coin-toss test and makes the p-value look more extreme than it would on a fresh, pre-specified holdout sample.
 

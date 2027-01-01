@@ -69,7 +69,7 @@ distinct_cluster_after = count_distinct(deduped["cluster"])
 def standardise_category(cat):
     if pd.isna(cat):
         return cat
-    cleaned_category = str(cat).strip().lower().replace("and", "&")
+    cleaned_category = str(cat).strip().lower().replace(" and ", " & ")
     return cleaned_category.title()
 deduped['category'] = deduped['category'].map(standardise_category)
 distinct_category_after = count_distinct(deduped["category"])

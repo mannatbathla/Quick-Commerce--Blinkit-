@@ -34,7 +34,7 @@ Source: `outputs/part_b_cell_table.csv`.
 - X-axis: Dimension and its lowest-performing value.
 - Y-axis: On-time delivery rate (%).
 
-**Baseline:** The X-axis starts at zero. This avoids exaggerating the differences between the percentages.
+**Baseline:** The Y-axis starts at zero. This avoids exaggerating the differences between the percentages.
 
 **Colour:** Use a colour-blind-friendly palette. Use hue to distinguish the three dimensions and saturation to represent the ordered magnitude of the percentages. Do not use a rainbow palette.
 
@@ -58,7 +58,7 @@ Source: `outputs/part_b_results.txt`.
 - X-axis: Proposed operational fixes, ranked from highest to lowest estimated minutes saved.
 - Y-axis: Estimated delivery minutes saved across four weeks (minutes).
 
-**Baseline:** The X-axis starts at zero because the chart compares the magnitude of estimated minutes saved. A non-zero baseline could exaggerate the differences between the proposed fixes.
+**Baseline:** The Y-axis starts at zero because the chart compares the magnitude of estimated minutes saved. A non-zero baseline could exaggerate the differences between the proposed fixes.
 
 **Colour:** Use a colour-blind-friendly palette. Use hue to distinguish the three fixes and saturation to represent the ordered magnitude of estimated minutes saved. Do not use a rainbow palette.
 

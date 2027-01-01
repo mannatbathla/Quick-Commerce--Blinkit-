@@ -46,15 +46,13 @@ All five corresponding p-values in the final model are 0.0000 as reported in the
 
 <p align="justify">The first recommended fix is to reduce the average delivery radius by 0.5 km. To test whether this change reduces delivery time, I would conduct a randomised A/B experiment.</p>
 
-**What is randomised:** Eligible delivery orders should be randomly assigned to either the control group or the test group.
-
-Comparable store-shifts or delivery areas would be randomly divided into two groups:
+**What is randomised:** Comparable store-shifts will be randomly assigned to either the control group or the test group. Store-shifts, rather than individual delivery orders, will be the unit of randomisation.
 
 **Control group (A):** Continue operating with the existing delivery radius.
 
 **Test group (B):** Operate with a delivery radius reduced by 0.5 km.
 
-Both groups would be observed over the same period. The main **metric**- would be the average delivery time in minutes for orders in each group.
+Both groups will be observed over the same period. The main metric will be the average delivery time in minutes for orders handled during the assigned store-shifts.
 
 The hypotheses would be:
 
@@ -64,4 +62,4 @@ The hypotheses would be:
 
 <p align="justify">A <b>significance level (alpha)</b> of 0.05 will be used. After collecting the results, compare the average delivery times of both groups and conduct a one-tailed statistical test. If the p-value is below 0.05, reject the null hypothesis and conclude that the reduced delivery radius has significantly lowered average delivery time.</p>
 
-<p align="justify">One important caveat is that the regression model identifies <b>correlations, not causation</b>. Although shorter delivery distances are associated with lower delivery times in the dataset, this does not prove that reducing the delivery radius alone will automatically reduce delivery time. Other factors, such as traffic, order volume, or rider availability, may affect delivery time and may also be related to distance.The randomised A/B experiment is needed to test whether the reduction actually causes an improvement.</p>
+<p align="justify">One important caveat is that the regression model identifies <b>correlations, not causation</b>. Although shorter delivery distances are associated with lower delivery times in the dataset, this does not prove that reducing the delivery radius alone will automatically reduce delivery time. Other factors, such as traffic, order volume, or rider availability, may affect delivery time and may also be related to distance. The randomised A/B experiment is needed to test whether the reduction actually causes an improvement.</p>
