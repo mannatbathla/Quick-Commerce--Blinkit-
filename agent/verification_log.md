@@ -23,11 +23,9 @@ The guided assistant's response was checked against the project figures and find
 
 <p align="justify">These specific testing locations and combinations are not established by the figures in the grounding pack. The grounding pack provides estimated savings for the three fixes and identifies the bottleneck cells, but it does not establish that these particular locations are the best places to test each fix. The assistant should have clearly identified these locations as unverified suggestions rather than evidence-based recommendations.</p>
 
-**Defect 2: Regression results need more careful wording**
+**Defect 2: Bottlenecks are not linked to cities**
 
-<p align="justify">The assistant wrote that each additional kilometre "adds about 2.07 minutes" and that evening peak and Fruits & Vegetables add delivery time.</p>
-
-<p align="justify">The regression output provides associations between these variables and delivery time, holding the other model variables constant. It does not establish that these variables directly cause delivery times to increase. The wording should be changed to say that each additional kilometre is associated with approximately 2.07 additional delivery minutes in the final regression model. The same caution should apply to the other regression coefficients.</p>
+<p align="justify">The question asked where the 10-minute promise is breaking in Mumbai and Bengaluru. The reply listed Andheri Evening, Koramangala Evening and Whitefield Lunch but did not say which city each one is in. Andheri is in Mumbai, while Koramangala and Whitefield are in Bengaluru (checked against the store list in `generate_data.py`). The grounding pack does not include this cluster-to-city mapping, which is a gap in the pack as well as in the reply.
 
 ## 3. Additional Verification Notes
 

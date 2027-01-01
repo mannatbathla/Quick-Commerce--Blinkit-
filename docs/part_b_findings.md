@@ -7,7 +7,7 @@ Across the `24` cluster × time-band cells with at least 150 orders, the three w
 2. **`Koramangala | Evening`**: `30.5785%` on-time
 3. **`Whitefield | Lunch`**: `51.4986%` on-time
 
-The fourth lowest cell is **`Powai | Evening`** at **`70.1717%`** on-time (Powai | Evening - Whitefield | Lunch = `18.6731` percentage points higher than `Whitefield | Lunch`). Together, the top three bottleneck cells account for **`1323`** orders out of the `8734` clean rows (8734 / 1323 = `15.1477%` of clean orders).
+The fourth lowest cell is **`Powai | Evening`** at **`70.1717%`** on-time (Powai | Evening - Whitefield | Lunch = `18.6731` percentage points higher than `Whitefield | Lunch`). Together, the top three bottleneck cells account for **`1323`** orders out of the `8734` clean rows (1323 / 8734 = `15.1477%` of clean orders).
 
 
 ## (b) Lowest Band, Category, and Cluster

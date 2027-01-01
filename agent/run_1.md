@@ -1,6 +1,8 @@
 # Guided Run
 
-## Message 1: Agent Specification
+# Message 1: 
+
+## Agent Specification
 
 ### 1. Name
 
@@ -97,7 +99,7 @@ The assistant must not claim to have accessed databases, external systems or liv
 7. The human decision-maker remains responsible for verifying all findings and approving operational decisions.
 
 
-## Message 2: Grounding Pack
+## Grounding Pack
 
 ### 1. Grounding Data (Verified Facts — Treat as True)
 
@@ -136,7 +138,7 @@ The assistant must not claim to have accessed databases, external systems or liv
 6. All AI-generated claims must be checked against the original project outputs before being accepted.
 
 
-# Message 3: Question
+## Question
 
 Where is Blinkit's 10-minute promise breaking in Mumbai and Bengaluru, and which three fixes should operations make first?
 
